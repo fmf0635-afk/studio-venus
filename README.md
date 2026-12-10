@@ -16,7 +16,7 @@ https://github.com/fmf0635-afk/studio-venus/releases/latest
 
 ## التشغيل على ويندوز
 
-1. نزّل `Studio-Venus-Windows.zip` من صفحة Releases وفك الضغط في أي مكان.
+1. نزّل `Studio-Venus-App.zip` من صفحة Releases وفك الضغط في أي مكان.
 2. دبل كليك على `Studio Venus.bat`.
 
 ستظهر نافذة فيها العنوان و QR للهاتف. افتح العنوان من الهاتف (نفس الواي فاي) أو من المتصفح على نفس الجهاز.
