@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Venus — قوالب طباعة</title>
+<meta name="description" content="تجهيز صور العيادة: قص، خلفية، شعار وتاريخ، وورقة 10×15 سم جاهزة للطباعة. كل شيء يعمل على جهازك.">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio Venus">
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --ink:#0f172a; --muted:#5b6b7f; --line:#dbe2ea;
+  --accent:#0e7490; --accent-2:#0b5563; --accent-soft:#e0f2f7;
+  --warn:#b45309; --warn-soft:#fef3c7; --ok:#15803d; --ok-soft:#dcfce7;
+  --r:16px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  --tap:52px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+.appbar{
+  position:sticky; top:0; z-index:40;
+  background:linear-gradient(180deg,#0f172a,#132133); color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  display:flex; align-items:center; gap:12px;
+  box-shadow:0 2px 12px rgba(15,23,42,.18);
+}
+.brand-mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;
+  background:radial-gradient(circle at 50% 42%, #f8fafc 0 34%, #94a3b8 35% 44%, #0e7490 45% 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);
+}
+.appbar h1{font-size:17px;font-weight:800;letter-spacing:.2px}
+.brand-name{font-family:"Georgia","Times New Roman",serif;font-weight:600;font-size:19px;letter-spacing:.4px}
+.brand-name::first-letter{letter-spacing:0}
+.appbar p{font-size:12px;color:#9fb3c8;margin-top:1px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 120px;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:920px){
+  .wrap{grid-template-columns:minmax(0,1fr) 470px;align-items:start;padding-bottom:40px}
+  .col-controls{order:1}
+  .col-preview{order:2;position:sticky;top:76px}
+}
+.card{scroll-margin-top:84px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:14px}
+.card:last-child{margin-bottom:0}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.card-head h2{font-size:15px;font-weight:800}
+.step{
+  width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);
+  display:grid;place-items:center;font-size:13px;font-weight:800
+}
+.badge{
+  margin-inline-start:auto;background:#f1f5f9;color:var(--muted);border-radius:999px;
+  padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap
+}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:var(--tap);padding:0 18px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fff;font-weight:700;font-size:15px;cursor:pointer;user-select:none;
+  transition:transform .06s ease,background .15s ease,border-color .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:active{background:var(--accent-2)}
+.btn.ghost{background:#f8fafc}
+.btn.danger{color:#b91c1c;border-color:#fecaca;background:#fff5f5}
+.btn.block{width:100%}
+.btn.sm{min-height:42px;font-size:14px;padding:0 12px;border-radius:12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn .ico{font-size:18px;line-height:1}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;gap:4px}
+.seg button{
+  flex:1;min-height:44px;border:0;background:transparent;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;color:var(--muted)
+}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.14)}
+label.fld{display:block}
+label.fld>span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input[type=text],input[type=number],input[type=date],select{
+  width:100%;min-height:var(--tap);border:1.5px solid var(--line);border-radius:12px;
+  padding:0 12px;font-size:16px;background:#fff;color:var(--ink)
+}
+input:focus,select:focus{outline:3px solid var(--accent-soft);border-color:var(--accent)}
+input[type=color]{
+  width:100%;height:var(--tap);border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:4px;cursor:pointer
+}
+input[type=range]{width:100%;height:34px;accent-color:var(--accent);background:transparent}
+.switch{display:flex;align-items:center;gap:10px;min-height:var(--tap);cursor:pointer}
+.switch input{width:26px;height:26px;accent-color:var(--accent);flex:0 0 26px}
+.switch span{font-weight:700;font-size:15px}
+.drop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border:2px dashed #c3cfdb;border-radius:14px;background:#f8fafc;padding:18px;text-align:center;cursor:pointer;
+  min-height:104px
+}
+.drop:active{background:#eef4f8}
+.drop .big{font-size:26px}
+.drop b{font-size:15px}
+.drop small{color:var(--muted);font-size:12.5px}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:10px 2px 4px;scrollbar-width:thin}
+.thumb{
+  position:relative;flex:0 0 74px;height:96px;border-radius:12px;overflow:hidden;border:2px solid transparent;
+  background:#e2e8f0;cursor:pointer
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb[aria-selected="true"]{border-color:var(--accent)}
+.thumb .x{
+  position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:8px;border:0;
+  background:rgba(15,23,42,.72);color:#fff;font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer
+}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}
+.sw{
+  aspect-ratio:1;border-radius:12px;border:2px solid #cbd5e1;cursor:pointer;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(15,23,42,.06)
+}
+.sw[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.sw.none{background:repeating-linear-gradient(45deg,#e2e8f0 0 6px,#f8fafc 6px 12px);display:grid;place-items:center;font-size:11px;font-weight:800;color:#475569}
+.editstage{position:relative;display:grid;place-items:center;background:#e7edf3;border-radius:14px;padding:10px;overflow:hidden;touch-action:none}
+.editstage canvas{border-radius:8px;box-shadow:0 2px 10px rgba(15,23,42,.16);max-width:100%;touch-action:none;cursor:grab}
+.editstage canvas.brush{cursor:crosshair}
+.stage-cap{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+.preview-stage{display:grid;place-items:center;background:#e7edf3;border-radius:14px;padding:10px}
+#sheetPreview{max-width:100%;max-height:56vh;border-radius:6px;box-shadow:0 4px 18px rgba(15,23,42,.2);background:#fff}
+@media(max-width:919px){
+  .col-preview{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:30}
+  .col-preview .card{padding:10px;margin-bottom:0;box-shadow:0 6px 20px rgba(15,23,42,.14)}
+  #sheetPreview{max-height:30vh}
+  .col-preview .card-head{margin-bottom:8px}
+  .col-preview .preview-meta{display:none}
+}
+.preview-meta{display:flex;gap:10px;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+.export-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.note{background:var(--accent-soft);color:#0b4a5c;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5}
+.note.warn{background:var(--warn-soft);color:#78350f}
+.note.ok{background:var(--ok-soft);color:#14532d}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;background:#f1f5f9;color:var(--muted)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.warn{background:var(--warn-soft);color:var(--warn)}
+.chip.busy{background:#e0f2fe;color:#0369a1}
+details.adv{border:1.5px solid var(--line);border-radius:12px;padding:0 12px;margin-top:12px;background:#fbfcfe}
+details.adv summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 0;list-style:none}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::before{content:"▾";margin-inline-end:8px;color:var(--muted)}
+details.adv[open] summary::before{content:"▴"}
+details.adv .inner{padding-bottom:12px;display:grid;gap:10px}
+.footer-note{font-size:12px;color:var(--muted);text-align:center;padding:6px 10px 0}
+.toast{
+  position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:90vw;
+  background:#0f172a;color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:99;
+  opacity:0;transform:translateY(10px);transition:opacity .18s,transform .18s;pointer-events:none;text-align:center
+}
+.toast.show{opacity:1;transform:none}
+.sheet-tip{font-size:12.5px;color:var(--muted);margin-top:8px}
+.kbd{font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--muted);background:#fff}
+hr.sep{border:0;border-top:1px solid var(--line);margin:12px 0}
+.bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+@media(min-width:920px){.bar{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="brand-mark" aria-hidden="true"></div>
+  <div>
+    <h1 class="brand-name">Studio Venus</h1>
+    <p>قوالب جاهزة للطباعة — كل شيء يعمل على جهازك</p>
+  </div>
+  <span class="badge" id="modeBadge" style="margin-inline-start:auto">جهاز واحد</span>
+</header>
+
+<main class="wrap">
+  <div class="col-preview">
+    <div class="card">
+      <div class="card-head">
+        <h2>معاينة الورقة</h2>
+        <span class="badge" id="sheetBadge">10 × 15 cm</span>
+      </div>
+      <div class="preview-stage">
+        <canvas id="sheetPreview" width="1181" height="1772" aria-label="معاينة ورقة الطباعة"></canvas>
+      </div>
+      <div class="preview-meta">
+        <span id="previewMeta">—</span>
+        <span id="previewMeta2">300 dpi</span>
+      </div>
+      <div class="export-row">
+        <button class="btn primary" id="btnPng" type="button"><span class="ico">⤓</span> PNG</button>
+        <button class="btn primary" id="btnPdf" type="button"><span class="ico">⤓</span> PDF</button>
+      </div>
+      <details class="adv" id="shareBox" hidden>
+        <summary>مشاركة للهاتف (QR)</summary>
+        <div class="inner">
+          <p class="hint" id="shareAddr" style="margin:0">—</p>
+          <div id="qrHolder" style="display:grid;place-items:center;background:#fff;border-radius:12px;padding:10px;border:1px solid var(--line)"></div>
+          <button class="btn sm ghost" id="btnCopyAddr" type="button">نسخ العنوان</button>
+          <p class="hint" style="margin:0">افتح الكاميرا في الهاتف وامسح الكود، أو اكتب العنوان في المتصفح.</p>
+        </div>
+      </details>
+      <p class="sheet-tip" id="sheetTip">الورقة تُصدَّر بدقة 300 dpi: <b id="pxDims">1181 × 1772 px</b> — عند الطباعة اختر <b>Actual Size / 100%</b> وليس «Fit to page».</p>
+    </div>
+  </div>
+
+  <div class="col-controls">
+
+    <!-- 1. Photos -->
+    <section class="card">
+      <div class="card-head"><span class="step">١</span><h2>الصور</h2><span class="badge" id="photoCount">لا صور</span></div>
+      <input id="filePhotos" class="sr" type="file" accept="image/*" multiple>
+      <label class="drop" for="filePhotos" id="dropPhotos" tabindex="0" role="button" aria-label="اختيار صور من الجهاز">
+        <span class="big" aria-hidden="true">📷</span>
+        <b>اختر صورًا من الجهاز</b>
+        <small>JPG أو PNG — لا تُرسل لأي سيرفر</small>
+      </label>
+      <div class="thumbs" id="thumbs" hidden></div>
+      <p class="hint" id="photosHint">اضغط على صورة لتعديلها. لو أضفت أكثر من صورة، تتوزّع على الورقة بالترتيب وتتكرّر لملء الخانات.</p>
+    </section>
+
+    <!-- 2. Photo editor -->
+    <section class="card" id="editorCard" hidden>
+      <div class="card-head"><span class="step">٢</span><h2>الصورة: قص وخلفية</h2><span class="badge" id="editBadge">—</span></div>
+
+      <div class="editstage" id="editStage">
+        <canvas id="editCanvas" width="320" height="440"></canvas>
+      </div>
+      <p class="stage-cap" id="stageCap">اسحب الصورة بإصبعك لتحريكها داخل الإطار.</p>
+
+      <div style="margin-top:10px">
+        <label class="fld"><span>تكبير داخل الإطار</span>
+          <input id="zoomRange" type="range" min="1" max="4" step="0.02" value="1">
+        </label>
+      </div>
+
+      <label class="switch" style="margin-top:4px">
+        <input type="checkbox" id="enhanceToggle" checked>
+        <span>تحسين تلقائي (توازن اللون الأبيض والإضاءة)</span>
+      </label>
+
+      <hr class="sep">
+
+      <div class="card-head" style="margin-bottom:8px"><h2 style="font-size:14px">الخلفية</h2>
+        <span class="badge" id="cutBadge">أصلية</span>
+      </div>
+      <div class="swatches" id="swatches"></div>
+      <div class="grid2" style="margin-top:10px">
+        <label class="fld"><span>لون مخصّص</span><input type="color" id="bgCustom" value="#ffffff"></label>
+        <label class="fld"><span>لون الخلفية الحالي</span><input type="text" id="bgHex" value="#FFFFFF" readonly></label>
+      </div>
+
+      <hr class="sep">
+
+      <div class="card-head" style="margin-bottom:8px"><h2 style="font-size:14px">تفريغ الخلفية</h2>
+        <span class="chip" id="cutStatus">لم يُشغَّل</span>
+      </div>
+      <div class="row">
+        <button class="btn sm" id="btnAutoCut" type="button">تفريغ تلقائي</button>
+        <button class="btn sm" id="btnPlainCut" type="button">حذف خلفية سادة</button>
+      </div>
+      <p class="hint">«حذف خلفية سادة» يمسح لون الخلفية المتّصل من حدود الصورة — الأنسب لخلفية بيضاء أو رمادية.</p>
+
+      <div class="seg" id="toolSeg" style="margin-top:10px" role="group" aria-label="أداة التعديل اليدوي">
+        <button type="button" data-tool="wand" aria-pressed="false">لمس لإزالة</button>
+        <button type="button" data-tool="erase" aria-pressed="false">فرشاة مسح</button>
+        <button type="button" data-tool="restore" aria-pressed="false">فرشاة استرجاع</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="fld" style="flex:2 1 180px"><span>حجم الفرشاة: <b id="brushVal">40</b> px</span>
+          <input id="brushRange" type="range" min="8" max="160" step="2" value="40">
+        </label>
+        <button class="btn sm ghost" id="btnUndo" type="button" style="flex:0 0 auto">↶ تراجع</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm ghost" id="btnResetMask" type="button">إلغاء التفريغ</button>
+        <button class="btn sm ghost" id="btnResetEdit" type="button">إعادة ضبط الصورة</button>
+      </div>
+      <p class="hint" id="cutHint">التفريغ التلقائي يعتمد على تعرّف المتصفح على الأشخاص. إن جاءت النتيجة ناقصة، استخدم «لمس لإزالة» أو الفرشاة.</p>
+    </section>
+
+    <!-- 3. Logo / date / name -->
+    <section class="card">
+      <div class="card-head"><span class="step">٣</span><h2>الشعار والتاريخ والاسم</h2></div>
+
+      <label class="fld"><span>شعار الاستوديو (PNG بخلفية شفافة)</span></label>
+      <input id="logoInput" class="sr" type="file" accept="image/png,image/*">
+      <div class="row">
+        <label class="btn ghost" for="logoInput" style="flex:1 1 auto"><span class="ico">＋</span> رفع الشعار</label>
+        <button class="btn sm danger" id="logoClear" type="button" style="flex:0 0 auto" hidden>حذف</button>
+      </div>
+      <div id="logoBox" hidden style="margin-top:10px;display:grid;gap:10px">
+        <div class="row" style="align-items:center">
+          <div style="flex:0 0 74px;height:74px;border:1.5px solid var(--line);border-radius:12px;display:grid;place-items:center;background:repeating-conic-gradient(#eef2f6 0 25%,#fff 0 50%) 0 0/16px 16px">
+            <img id="logoPreview" alt="الشعار" style="max-width:64px;max-height:64px;object-fit:contain">
+          </div>
+          <label class="fld" style="flex:1 1 140px"><span>حجم الشعار: <b id="logoSizeVal">8</b>% من عرض الصورة</span>
+            <input id="logoSize" type="range" min="4" max="20" step="1" value="8">
+          </label>
+        </div>
+        <div>
+          <span style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px">موضع الشعار داخل الصورة</span>
+          <div class="seg" id="logoPosSeg" role="group">
+            <button type="button" data-pos="bl" aria-pressed="true">أسفل اليسار</button>
+            <button type="button" data-pos="bc" aria-pressed="false">أسفل الوسط</button>
+            <button type="button" data-pos="br" aria-pressed="false">أسفل اليمين</button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <div class="grid2">
+        <label class="fld"><span>التاريخ</span><input type="text" id="dateInput" inputmode="numeric" placeholder="10/12/2026"></label>
+        <label class="fld"><span>صيغة التاريخ</span>
+          <select id="dateFormat">
+            <option value="dmy">يوم/شهر/سنة</option>
+            <option value="dmy-dash">يوم-شهر-سنة</option>
+            <option value="ymd">سنة-شهر-يوم</option>
+            <option value="dmy-dot">يوم.شهر.سنة</option>
+          </select>
+        </label>
+      </div>
+      <input id="dateImgInput" class="sr" type="file" accept="image/png,image/*">
+      <div class="row" style="margin-top:10px">
+        <label class="btn sm ghost" for="dateImgInput" style="flex:1 1 auto">رفع صورة للتاريخ بدل النص</label>
+        <button class="btn sm danger" id="dateImgClear" type="button" style="flex:0 0 auto" hidden>حذف</button>
+      </div>
+      <div id="dateImgBox" hidden style="margin-top:8px;display:flex;align-items:center;gap:10px">
+        <img id="dateImgPreview" alt="صورة التاريخ" style="max-height:40px;max-width:120px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px">
+        <span class="hint" style="margin:0">ستُطبع هذه الصورة مكان التاريخ النصي.</span>
+      </div>
+
+      <hr class="sep">
+
+      <button class="btn block" id="btnNameOpen" type="button"><span class="ico">✎</span> إضافة اسم أسفل الصور</button>
+      <div id="nameBox" hidden style="margin-top:10px;display:grid;gap:10px">
+        <label class="fld"><span>الاسم المطلوب طباعته</span>
+          <input type="text" id="nameInput" placeholder="مثال: د. فيصل محمد" maxlength="60" autocomplete="off">
+        </label>
+        <div class="row">
+          <button class="btn primary" id="btnNameSave" type="button" style="flex:1 1 auto">تأكيد الاسم</button>
+          <button class="btn sm ghost" id="btnNameCancel" type="button" style="flex:0 0 auto">إلغاء</button>
+        </div>
+        <button class="btn sm danger" id="btnNameClear" type="button">مسح الاسم من الورقة</button>
+      </div>
+      <p class="hint" id="nameState">لا يوجد اسم على الورقة.</p>
+    </section>
+
+    <!-- 4. Size -->
+    <section class="card">
+      <div class="card-head"><span class="step">٤</span><h2>المقاسات</h2><span class="badge" id="fitBadge">—</span></div>
+      <div class="seg" id="unitSeg" role="group" aria-label="الوحدة">
+        <button type="button" data-unit="cm" aria-pressed="true">cm</button>
+        <button type="button" data-unit="inch" aria-pressed="false">inch</button>
+      </div>
+
+      <div class="grid2" style="margin-top:12px">
+        <label class="fld"><span>عرض الصورة (<b class="u">cm</b>)</span><input type="number" id="photoW" step="0.1" min="0.5" max="40" inputmode="decimal"></label>
+        <label class="fld"><span>ارتفاع الصورة (<b class="u">cm</b>)</span><input type="number" id="photoH" step="0.1" min="0.5" max="40" inputmode="decimal"></label>
+      </div>
+      <div class="grid3" style="margin-top:8px" id="presets">
+        <button class="btn sm ghost" type="button" data-preset="4x5.5">4×5.5</button>
+        <button class="btn sm ghost" type="button" data-preset="5.5x4">5.5×4</button>
+        <button class="btn sm ghost" type="button" data-preset="3.5x4.5">3.5×4.5</button>
+        <button class="btn sm ghost" type="button" data-preset="4.5x3.5">4.5×3.5</button>
+        <button class="btn sm ghost" type="button" data-preset="5x7">5×7</button>
+        <button class="btn sm ghost" type="button" data-preset="6x4">6×4</button>
+      </div>
+
+      <div class="grid2" style="margin-top:12px">
+        <label class="fld"><span>عرض الورقة (<b class="u">cm</b>)</span><input type="number" id="sheetW" step="0.1" min="5" max="60" inputmode="decimal"></label>
+        <label class="fld"><span>ارتفاع الورقة (<b class="u">cm</b>)</span><input type="number" id="sheetH" step="0.1" min="5" max="60" inputmode="decimal"></label>
+      </div>
+      <div class="grid2" style="margin-top:8px">
+        <button class="btn sm ghost" type="button" data-sheet="10x15">ورقة 10×15</button>
+        <button class="btn sm ghost" type="button" data-sheet="15x10">ورقة 15×10</button>
+      </div>
+
+      <details class="adv">
+        <summary>إعدادات الورقة المتقدمة</summary>
+        <div class="inner">
+          <div class="grid2">
+            <label class="fld"><span>هامش علوي/سفلي (<b class="u">cm</b>)</span><input type="number" id="marginY" step="0.1" min="0" max="5" inputmode="decimal"></label>
+            <label class="fld"><span>هامش يمين/يسار (<b class="u">cm</b>)</span><input type="number" id="marginX" step="0.1" min="0" max="5" inputmode="decimal"></label>
+          </div>
+          <div class="grid2">
+            <label class="fld"><span>فراغ بين الأعمدة (<b class="u">cm</b>)</span><input type="number" id="gapX" step="0.1" min="0" max="5" inputmode="decimal"></label>
+            <label class="fld"><span>فراغ بين الصفوف (<b class="u">cm</b>)</span><input type="number" id="gapY" step="0.1" min="0" max="5" inputmode="decimal"></label>
+          </div>
+          <label class="fld"><span>شريط التاريخ أسفل الصورة (<b class="u">cm</b>)</span><input type="number" id="strip" step="0.1" min="0.2" max="3" inputmode="decimal"></label>
+          <label class="switch"><input type="checkbox" id="borderToggle" checked><span>إطار أبيض رفيع حول الصورة</span></label>
+          <button class="btn sm ghost" id="btnResetLayout" type="button">إرجاع الإعدادات الافتراضية</button>
+        </div>
+      </details>
+
+      <div class="note" id="fitNote" style="margin-top:12px">—</div>
+    </section>
+
+    <section class="card" id="sheetsCard" hidden>
+      <div class="card-head"><span class="step">٥</span><h2>الملفات المحفوظة</h2><span class="badge" id="sheetsCount">0</span></div>
+      <div id="sheetsList" style="display:grid;gap:8px"></div>
+      <p class="hint">كل ورقة تصدّرها تُحفظ على جهاز الاستوديو وتظهر لكل الأجهزة على الشبكة.</p>
+    </section>
+
+    <p class="footer-note">لا رفع لأي سيرفر ولا حساب ولا اشتراك. الصور تبقى في ذاكرة المتصفح على جهازك فقط.</p>
+  </div>
+</main>
+
+<div class="bar">
+  <button class="btn primary" id="btnPngBar" type="button">PNG</button>
+  <button class="btn primary" id="btnPdfBar" type="button">PDF</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
